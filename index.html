@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudyFlow: organiza tus estudios, tareas y objetivos en un solo lugar.">
+  <title>StudyFlow — Tu espacio de estudio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">S</span><span>StudyFlow</span></a>
+      <p class="side-label">MENÚ PRINCIPAL</p>
+      <a class="nav-item active" href="#inicio"><span>▦</span> Resumen</a>
+      <a class="nav-item" href="#tareas"><span>✓</span> Mis tareas</a>
+      <a class="nav-item" href="#objetivos"><span>◎</span> Objetivos</a>
+      <div class="sidebar-note">
+        <div class="note-icon">✦</div>
+        <strong>Un paso a la vez</strong>
+        <p>La constancia convierte los pequeños avances en grandes resultados.</p>
+      </div>
+      <div class="profile"><div class="avatar">E</div><div><strong>Estudiante</strong><small>Mi espacio personal</small></div></div>
+    </aside>
+
+    <main class="main" id="inicio">
+      <header class="topbar">
+        <div><p class="eyebrow" id="today"></p><h1>¡Hola! Vamos a avanzar <span>✦</span></h1><p class="subheading">Este es tu espacio para organizarte y alcanzar tus metas.</p></div>
+        <div class="top-pill"><span class="live-dot"></span> Tu progreso, a tu ritmo</div>
+      </header>
+
+      <section class="stats-grid" aria-label="Resumen de actividad">
+        <article class="stat-card"><div class="stat-icon purple">▤</div><p>Tareas pendientes</p><strong id="pendingCount">0</strong><small>Por completar</small></article>
+        <article class="stat-card"><div class="stat-icon green">✓</div><p>Tareas completadas</p><strong id="doneCount">0</strong><small>¡Buen trabajo!</small></article>
+        <article class="stat-card"><div class="stat-icon orange">◎</div><p>Objetivos activos</p><strong id="goalCount">0</strong><small>En construcción</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel tasks-panel" id="tareas">
+          <div class="panel-heading"><div><p class="eyebrow">ORGANIZACIÓN</p><h2>Mis tareas</h2></div><span class="section-tag">Lista personal</span></div>
+          <form id="taskForm" class="task-form">
+            <input id="taskInput" type="text" maxlength="90" placeholder="Ej. Repasar fisiología..." aria-label="Nueva tarea" required>
+            <select id="priorityInput" aria-label="Prioridad"><option value="Normal">Normal</option><option value="Alta">Alta</option><option value="Baja">Baja</option></select>
+            <button type="submit">+ Agregar</button>
+          </form>
+          <div class="filter-row"><span id="taskSummary">Tus pendientes aparecerán aquí.</span><button id="clearDone" class="text-button" type="button">Limpiar completadas</button></div>
+          <ul id="taskList" class="task-list"></ul>
+          <div id="emptyState" class="empty-state"><div>✎</div><strong>Tu lista está lista para empezar</strong><p>Agrega una tarea y organiza tu día.</p></div>
+        </article>
+
+        <div class="right-column">
+          <article class="panel focus-panel">
+            <div class="panel-heading"><div><p class="eyebrow">CONCENTRACIÓN</p><h2>Modo enfoque</h2></div><span class="focus-symbol">◷</span></div>
+            <p class="focus-copy">Dedica un bloque de tiempo a una sola actividad.</p>
+            <div class="timer" id="timer">25:00</div>
+            <div class="timer-controls"><button id="startTimer" type="button">Iniciar</button><button id="resetTimer" class="secondary-button" type="button">Reiniciar</button></div>
+            <small class="timer-hint" id="timerHint">Un bloque de 25 minutos para comenzar.</small>
+          </article>
+          <article class="panel goals-panel" id="objetivos">
+            <div class="panel-heading"><div><p class="eyebrow">VISIÓN</p><h2>Mis objetivos</h2></div><span class="goal-symbol">✧</span></div>
+            <form id="goalForm" class="goal-form"><input id="goalInput" type="text" maxlength="70" placeholder="Ej. Estudiar 30 min al día" aria-label="Nuevo objetivo" required><button type="submit" aria-label="Agregar objetivo">+</button></form>
+            <ul id="goalList" class="goal-list"></ul>
+            <p id="goalEmpty" class="goal-empty">Escribe un objetivo que quieras alcanzar.</p>
+          </article>
+        </div>
+      </section>
+      <footer>Hecho para aprender con intención <span>✦</span> <small>StudyFlow · Proyecto de código abierto</small></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
